@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 8px 0;
+            background: #eee;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .delete-btn {
+            background-color: red;
+            margin-left: 10px;
+        }
+
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Expense Tracker</h1>
+
+    <div class="container">
+        <input type="text" id="expenseName" placeholder="Enter expense name"><br>
+        <input type="number" id="expenseAmount" placeholder="Enter amount"><br>
+        <button onclick="addExpense()">Add Expense</button>
+
+        <ul id="expenseList"></ul>
+
+        <div class="total">
+            Total: ₹ <span id="totalAmount">0</span>
+        </div>
+    </div>
+
+    <script>
+        let total = 0;
+
+        function addExpense() {
+            let name = document.getElementById("expenseName").value;
+            let amount = document.getElementById("expenseAmount").value;
+
+            if (name === "" || amount === "") {
+                alert("Please enter both fields!");
+                return;
+            }
+
+            amount = parseFloat(amount);
+            total += amount;
+
+            let li = document.createElement("li");
+            li.innerHTML = name + " - ₹" + amount +
+                " <button class='delete-btn' onclick='deleteExpense(this, " + amount + ")'>X</button>";
+
+            document.getElementById("expenseList").appendChild(li);
+            document.getElementById("totalAmount").innerText = total;
+
+            document.getElementById("expenseName").value = "";
+            document.getElementById("expenseAmount").value = "";
+        }
+
+        function deleteExpense(button, amount) {
+            total -= amount;
+            document.getElementById("totalAmount").innerText = total;
+            button.parentElement.remove();
+        }
+    </script>
+
+</body>
+
+</html>
